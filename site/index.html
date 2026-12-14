@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="База знаний по сообщениям Telegram «%%CHAT_TITLE%%».">
+  <title>%%CHAT_TITLE%% · %%WIKI_TITLE%%</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#library">К каталогу</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="brand" href="#top" aria-label="%%CHAT_TITLE%%, к началу">
+        <span class="brand-mark" aria-hidden="true">В</span>
+        <span>%%CHAT_TITLE%%<span class="brand-sub">%%WIKI_TITLE%%</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Разделы сайта">
+        <a href="#library">Каталог</a>
+        <a href="#topics">Темы Telegram</a>
+        <a href="#method">Об источниках</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="frame">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span aria-hidden="true"></span> %%CHAT_TITLE%%</p>
+        <h1 id="page-title">%%WIKI_TITLE%%<span>.</span></h1>
+        <p class="hero-lead">Решения, замеры, покупки и практический опыт участников со ссылками на исходные сообщения.</p>
+        <div class="hero-actions">
+          <a class="button button-main" href="#library">Открыть каталог <span aria-hidden="true">↓</span></a>
+          <a class="quiet-link" href="%%CHAT_URL%%" target="_blank" rel="noopener noreferrer">Чат в Telegram <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside class="bench-chart" aria-labelledby="breakdown-title">
+        <p class="chart-overline">Оглавление</p>
+        <h2 id="breakdown-title">Темы вики</h2>
+        <div class="chart-rows" id="section-counts"></div>
+      </aside>
+    </section>
+
+    <p id="sample-note" class="sample-note" hidden></p>
+    <dl id="archive-stats" class="stats" aria-label="Сведения об экспорте"></dl>
+
+    <section id="library" class="library" aria-labelledby="library-title">
+      <div class="section-title">
+        <div>
+          <h2 id="library-title">Каталог опыта</h2>
+          <p>Ищи по теме, названию, участнику или номеру сообщения.</p>
+        </div>
+        <a class="quiet-link" href="#topics">Все темы группы <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <div class="controls">
+        <div class="filters">
+          <div class="search-wrap">
+            <label for="search">Поиск по вики</label>
+            <div class="search-field">
+              <span aria-hidden="true">⌕</span>
+              <input id="search" type="search" placeholder="Ключевое слово или номер сообщения" autocomplete="off">
+            </div>
+          </div>
+          <label class="select-wrap" for="topic-filter">Тема Telegram
+            <select id="topic-filter"><option value="">Все темы</option></select>
+          </label>
+        </div>
+        <nav id="categories" class="categories" aria-label="Темы вики"></nav>
+      </div>
+      <div class="result-line">
+        <p id="results" role="status" aria-live="polite"></p>
+        <button id="clear" class="text-button" type="button" hidden>Сбросить фильтры</button>
+      </div>
+      <div id="cards" class="cards"></div>
+      <div id="empty" class="empty" hidden>
+        <h3>Карточки по этому запросу не найдены</h3>
+        <p>Попробуй другой запрос или сбрось фильтры.</p>
+      </div>
+      <noscript><p class="empty">Включи JavaScript для поиска и просмотра карточек. Сайт работает локально.</p></noscript>
+    </section>
+
+    <section id="topics" class="directory" aria-labelledby="topics-title">
+      <div class="section-title">
+        <div>
+          <h2 id="topics-title">Темы Telegram</h2>
+          <p>Сообщения в каждом топике и переход к исходной ветке Telegram.</p>
+        </div>
+      </div>
+      <div id="topic-directory" class="topic-grid"></div>
+    </section>
+
+    <section id="method" class="method" aria-labelledby="method-title">
+      <h2 id="method-title">Как читать вики</h2>
+      <div class="method-grid">
+        <article>
+          <h3>Охват экспорта</h3>
+          <p id="method-coverage"></p>
+        </article>
+        <article>
+          <h3>Как сопоставлять замеры</h3>
+          <p>Сравнивай результаты с учётом единиц, версии, конфигурации и условий теста. Замеры приведены по сообщениям участников.</p>
+        </article>
+        <article>
+          <h3>Цены, результаты и ссылки</h3>
+          <p>Цены, статусы и замеры приведены по сообщениям на указанные даты. У каждой карточки есть ссылки и дословные цитаты для проверки. Из вложений учитывались текстовые подписи в экспорте. Для закрытой группы ссылки открываются у её участников.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="frame footer-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">В</span>%%CHAT_TITLE%%</a>
+      <a class="quiet-link" href="%%CHAT_URL%%" target="_blank" rel="noopener noreferrer">Исходный чат <span aria-hidden="true">↗</span></a>
+    </div>
+  </footer>
+</body>
+</html>

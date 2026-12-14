@@ -1,0 +1,33 @@
+[wiki]
+title = "Вики сообщества"
+language = "русский"
+focus = ""
+# Пустой список включает автоматические темы.
+topics = []
+
+[model]
+#backend = "openai", если стучимся в совместимый АПИ
+backend = "ollama"
+base_url = "http://127.0.0.1:11434"
+# Имя модели на выбранном сервере.
+name = "MODEL_NAME"
+api_key = ""
+context = 16384
+timeout = 300
+temperature = 0.1
+max_output_tokens = 4100
+
+[telegram]
+source = "auto"
+limit = 200
+timeout = 25
+api_id = 0
+api_hash = ""
+session = ""
+
+[pipeline]
+chunk_chars = 22000
+update_chunk_chars = 11000
+cards_per_section = 15
+output_dir = ""
+cache_dir = ""
